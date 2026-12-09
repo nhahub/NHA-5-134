@@ -467,20 +467,18 @@ The following screenshots show the ActionSync application in the order provided 
 
 ---
 
-## 11. Demo Videos
+## 11. 🎬 Demo Videos
 
 The following demonstration videos are included in the repository.
 
-| Video | File |
-|---|---|
-### 🎬 Before ActionSync
-[▶️ Watch Before ActionSync](demo-videos/Before%20ActionSync.mp4)
+### 1. Before ActionSync
+[▶️ Watch Before ActionSync](https://drive.google.com/file/d/10UBH7ml53AM_t4Fplsg4O5yBAaHbHIHl/view?usp=sharing)
 
-### 🎬 After ActionSync
-[▶️ Watch After ActionSync](demo-videos/After%20ActionSync.mp4)
+### 2. After ActionSync
+[▶️ Watch After ActionSync](https://drive.google.com/file/d/15VrfYHC0_IRii4HR8owza-AWDmYTNUPq/view?usp=sharing)
 
-### 🎬 Final Demo Video
-[▶️ Watch Final Demo Video](demo-videos/Final%20Demo%20Video.mp4)
+### 3. Final Demo Video
+[▶️ Watch Final Demo Video](https://drive.google.com/file/d/1NDk3sWj5unZ6IrtV0_ru4qQFMdKTkGvZ/view?usp=sharing)
 
 ---
 
