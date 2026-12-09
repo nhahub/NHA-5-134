@@ -25,11 +25,12 @@
 - [9. Testing and Completed Run](#9-testing-and-completed-run)
 - [10. Application Screenshots](#10-application-screenshots)
 - [11. Demo Videos](#11-demo-videos)
-- [12. Team and Responsibilities](#12-team-and-responsibilities)
-- [13. Challenges and Solutions](#13-challenges-and-solutions)
-- [14. Remaining Limitations](#14-remaining-limitations)
-- [15. Future Work](#15-future-work)
-- [16. Project Resources](#16-project-resources)
+- [12. Source Code](#12-source-code)
+- [13. Team and Responsibilities](#13-team-and-responsibilities)
+- [14. Challenges and Solutions](#14-challenges-and-solutions)
+- [15. Remaining Limitations](#15-remaining-limitations)
+- [16. Future Work](#16-future-work)
+- [17. Project Resources](#17-project-resources)
 
 ---
 
@@ -39,13 +40,13 @@
 
 The application produces:
 
-- Meeting Summary
-- Important Decisions
-- Action Items
-- Open Questions
-- Key Phrases
-- Entities
-- Sentiment
+- 📝 Meeting Summary
+- 🎯 Important Decisions
+- ✅ Action Items
+- ❓ Open Questions
+- 🔑 Key Phrases
+- 👥 Entities
+- 📊 Sentiment
 
 A person reviews every extracted item before it is exported.
 
@@ -53,7 +54,7 @@ The system is built around one central rule: **It must never invent anything.**
 
 Each extracted item carries a verbatim quote from the transcript, and a missing owner or date stays blank.
 
-### Project Information
+### 📌 Project Information
 
 | Item | Details |
 |---|---|
@@ -85,7 +86,7 @@ ActionSync addresses this problem by producing structured meeting information th
 
 ## 3. Scope and Objectives
 
-### Project Scope
+### 🎯 Project Scope
 
 The project delivers a web application with the following capabilities:
 
@@ -114,7 +115,7 @@ The project delivers a web application with the following capabilities:
 | O6 | Run analysis asynchronously without holding a browser request open. |
 | O7 | Deploy the pipeline on AWS and serve the analysis to the frontend. |
 
-### Out of Scope
+### 🚫 Out of Scope
 
 The documented version does not include:
 
@@ -129,7 +130,7 @@ The documented version does not include:
 
 ## 4. System Architecture
 
-### Backend Workflow
+### 🔄 Backend Workflow
 
 The following diagram illustrates the backend workflow before the detailed explanation of the frontend and backend components.
 
@@ -151,7 +152,7 @@ The pipeline is asynchronous:
 8. Amazon API Gateway provides the read endpoint.
 9. The frontend displays the stored analysis for review.
 
-### Frontend
+### 🖥️ Frontend
 
 The ActionSync web application is responsible for:
 
@@ -161,7 +162,7 @@ The ActionSync web application is responsible for:
 - Allowing the reviewer to Approve, Edit, Reject, or Flag items.
 - Exporting reviewed results.
 
-### Backend
+### ⚙️ Backend
 
 The backend coordinates the processing pipeline through AWS services and the Gemini API.
 
@@ -179,7 +180,7 @@ The backend coordinates the processing pipeline through AWS services and the Gem
 | Amazon DynamoDB | Stores meeting records read by the frontend. |
 | Amazon Cognito | Provides sign-in for the web application. |
 
-### Architecture Design Choices
+### 🏗️ Architecture Design Choices
 
 - **Serverless:** No server needs to be maintained by the team.
 - **Asynchronous Processing:** Transcription and analysis run independently of the browser request.
@@ -292,7 +293,7 @@ A verbatim quote check confirms that the quote exists in the transcript; the rev
 
 ## 7. Implementation by Component
 
-### Frontend – ActionSync Web Application
+### 🖥️ Frontend – ActionSync Web Application
 
 The frontend provides the user-facing workflow:
 
@@ -303,19 +304,19 @@ The frontend provides the user-facing workflow:
 - Review actions.
 - JSON and CSV export.
 
-### Audio Processing – Amazon Transcribe
+### 🎙️ Audio Processing – Amazon Transcribe
 
 Amazon Transcribe converts uploaded meeting recordings into text.
 
 The transcript is stored in the S3 transcription output prefix.
 
-### AI Extraction – Google Gemini API
+### 🤖 AI Extraction – Google Gemini API
 
 The analysis Lambda calls the Gemini API using the documented model `gemini-3.5-flash-lite`.
 
 Gemini produces the meeting summary, decisions, action items, and open questions.
 
-### Meeting Analytics – Amazon Comprehend
+### 📊 Meeting Analytics – Amazon Comprehend
 
 Amazon Comprehend provides the analytics block:
 
@@ -323,11 +324,11 @@ Amazon Comprehend provides the analytics block:
 - Entities.
 - Sentiment.
 
-### Evidence Verification – AWS Lambda
+### 🔍 Evidence Verification – AWS Lambda
 
 The Lambda function builds the prompt, calls Gemini, checks evidence quotes against the transcript, and stores the resulting analysis.
 
-### Review and Export
+### 📤 Review and Export
 
 The frontend provides four review actions:
 
@@ -346,7 +347,7 @@ The project is deployed on the team's AWS account in:
 
 `us-east-1`
 
-### AWS Services
+### ☁️ AWS Services
 
 | AWS Service | Project Role |
 |---|---|
@@ -377,7 +378,7 @@ The Gemini API key is held in the Lambda configuration and is not placed in the 
 
 ## 9. Testing and Completed Run
 
-### Testing Approach
+### 🧪 Testing Approach
 
 The project documentation defines the following functional test scenarios:
 
@@ -395,7 +396,7 @@ The project documentation defines the following functional test scenarios:
 | T10 | Invoke the Lambda after transcription completes. |
 | T11 | Retrieve stored analysis through the API endpoint. |
 
-### One Completed End-to-End Run
+### ✅ One Completed End-to-End Run
 
 The documentation records one completed run using a sample meeting recording.
 
@@ -437,31 +438,31 @@ The completed run used a sample recording, and further testing on real meetings 
 
 The following screenshots show the ActionSync application in the order provided in the project repository.
 
-### Screenshot 1
+### 📸 Screenshot 1
 
 ![ActionSync Screenshot 1](screenshots/screenshot1.jpeg)
 
-### Screenshot 2
+### 📸 Screenshot 2
 
 ![ActionSync Screenshot 2](screenshots/screenshot2.jpeg)
 
-### Screenshot 3
+### 📸 Screenshot 3
 
 ![ActionSync Screenshot 3](screenshots/screenshot3.jpeg)
 
-### Screenshot 4
+### 📸 Screenshot 4
 
 ![ActionSync Screenshot 4](screenshots/screenshot4.jpeg)
 
-### Screenshot 5
+### 📸 Screenshot 5
 
 ![ActionSync Screenshot 5](screenshots/screenshot5.jpeg)
 
-### Screenshot 6
+### 📸 Screenshot 6
 
 ![ActionSync Screenshot 6](screenshots/screenshot6.jpeg)
 
-### Screenshot 7
+### 📸 Screenshot 7
 
 ![ActionSync Screenshot 7](screenshots/screenshot7.jpeg)
 
@@ -469,20 +470,44 @@ The following screenshots show the ActionSync application in the order provided 
 
 ## 11. 🎬 Demo Videos
 
-The following demonstration videos are included in the repository.
+Watch the ActionSync demonstrations in the following order:
 
 ### 1. Before ActionSync
+
 [▶️ Watch Before ActionSync](https://drive.google.com/file/d/10UBH7ml53AM_t4Fplsg4O5yBAaHbHIHl/view?usp=sharing)
 
 ### 2. After ActionSync
+
 [▶️ Watch After ActionSync](https://drive.google.com/file/d/15VrfYHC0_IRii4HR8owza-AWDmYTNUPq/view?usp=sharing)
 
 ### 3. Final Demo Video
+
 [▶️ Watch Final Demo Video](https://drive.google.com/file/d/1NDk3sWj5unZ6IrtV0_ru4qQFMdKTkGvZ/view?usp=sharing)
 
 ---
 
-## 12. Team and Responsibilities
+## 12. 💻 Source Code
+
+The ActionSync source code and project archives are available in the repository.
+
+### 📂 Source Code Folder
+
+- [🚀 ActionSync Gemini Work](source-code/ActionSync-Gemini-Work/)
+
+### 📦 Source Code Archives
+
+| Archive | Description |
+|---|---|
+| 📁 [Meeting Analysis Extract](source-code/MeetingAnalysisExtract-f9b0a305-f73e-467a-878b-2570c29c58e5.zip) | Meeting analysis source code archive. |
+| 📁 [Meeting Platform API – Generate Analysis Function](source-code/MeetingPlatform-Api-GenerateAnalysisFunctionF8277E-E7f8zAuKXy0j-8fa4baa7-4d5e-4bb8-a73f-0ed76dce56ee.zip) | API and analysis function source code archive. |
+
+### 📥 Access
+
+Click a folder or archive name above to browse or download the corresponding project files.
+
+---
+
+## 13. 👥 Team and Responsibilities
 
 The project was developed by a team of four members as part of the Digital Egypt Pioneers Initiative (DEPI), Round 5.
 
@@ -507,7 +532,7 @@ The project was developed by a team of four members as part of the Digital Egypt
 | Testing | Team |
 | Documentation and presentation | Rawda |
 
-### Project Timeline
+### 📅 Project Timeline
 
 | Week | Planned Focus |
 |---|---|
@@ -520,9 +545,9 @@ The project was developed by a team of four members as part of the Digital Egypt
 
 ---
 
-## 13. Challenges and Solutions
+## 14. ⚠️ Challenges and Solutions
 
-### 13.1 Amazon Bedrock Model Access
+### 14.1 Amazon Bedrock Model Access
 
 **Challenge:**
 
@@ -540,7 +565,7 @@ Model access could not be obtained on the team's AWS account.
 
 The team moved extraction to the Google Gemini API using `gemini-3.5-flash-lite`.
 
-### 13.2 Long-Running AI Requests
+### 14.2 Long-Running AI Requests
 
 **Challenge:**
 
@@ -558,7 +583,7 @@ The pipeline was rebuilt asynchronously:
 - Lambda writes the analysis to S3.
 - Frontend retrieves the result using `GET /api/meetings/{id}/analysis`.
 
-### 13.3 Audio Input Added to the Scope
+### 14.3 Audio Input Added to the Scope
 
 **Challenge:**
 
@@ -568,7 +593,7 @@ Supporting audio added storage, transcription, event triggering, account-plan, a
 
 The team created a private S3 bucket with public access blocked and configured CORS. Transcripts were written to a dedicated prefix watched by the trigger. Written transcript input remained available as an alternative.
 
-### 13.4 Short Timeline and Fixed Hours Budget
+### 14.4 Short Timeline and Fixed Hours Budget
 
 **Challenge:**
 
@@ -578,7 +603,7 @@ The team had six weeks and 120 planned team hours, including both working code a
 
 The team kept the API to one read route, built the quote check and review flow around saved model outputs, and tracked the work centrally.
 
-### 13.5 Working Across One Shared AWS Account
+### 14.5 Working Across One Shared AWS Account
 
 **Challenge:**
 
@@ -590,7 +615,7 @@ AWS work remained with the account owner, while console screenshots and logs wer
 
 ---
 
-## 14. Remaining Limitations
+## 15. Remaining Limitations
 
 The project documentation identifies the following limitations:
 
@@ -607,7 +632,7 @@ The project documentation identifies the following limitations:
 
 ---
 
-## 15. Future Work
+## 16. 🚀 Future Work
 
 The project documentation identifies the following potential improvements:
 
@@ -619,6 +644,19 @@ The project documentation identifies the following potential improvements:
 - Add per-user history, sharing, and retention controls.
 - Support export to task tools and calendars after review.
 - Support more languages, including Arabic meetings.
+
+---
+
+## 17. 📚 Project Resources
+
+| Resource | Link |
+|---|---|
+| 📄 Project Documentation | [ActionSync Documentation](documentation/ActionSync_Documentation.pdf) |
+| 📊 Project Presentation | [ActionSync Presentation](presentation/ActionSync_Presentation.pptx) |
+| 🖼️ Project Infographic | [ActionSync Infographic](infographic/Infographic.jpeg) |
+| 🔄 Backend Workflow | [Backend Workflow](screenshots/Backend%20Workflow.jpeg) |
+| 💻 Source Code | [Source Code Folder](source-code/) |
+| 🎬 Demo Videos | [Before ActionSync](https://drive.google.com/file/d/10UBH7ml53AM_t4Fplsg4O5yBAaHbHIHl/view?usp=sharing) · [After ActionSync](https://drive.google.com/file/d/15VrfYHC0_IRii4HR8owza-AWDmYTNUPq/view?usp=sharing) · [Final Demo](https://drive.google.com/file/d/1NDk3sWj5unZ6IrtV0_ru4qQFMdKTkGvZ/view?usp=sharing) |
 
 ---
 
