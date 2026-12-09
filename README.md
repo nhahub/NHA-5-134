@@ -473,9 +473,14 @@ The following demonstration videos are included in the repository.
 
 | Video | File |
 |---|---|
-| Before ActionSync | [Watch Before ActionSync](demo-videos/Before%20ActionSync.mp4) |
-| After ActionSync | [Watch After ActionSync](demo-videos/After%20ActionSync.mp4) |
-| Final Demo Video | [Watch Final Demo Video](demo-videos/Final%20Demo%20Video.mp4) |
+### 🎬 Before ActionSync
+[▶️ Watch Before ActionSync](demo-videos/Before%20ActionSync.mp4)
+
+### 🎬 After ActionSync
+[▶️ Watch After ActionSync](demo-videos/After%20ActionSync.mp4)
+
+### 🎬 Final Demo Video
+[▶️ Watch Final Demo Video](demo-videos/Final%20Demo%20Video.mp4)
 
 ---
 
@@ -616,17 +621,6 @@ The project documentation identifies the following potential improvements:
 - Add per-user history, sharing, and retention controls.
 - Support export to task tools and calendars after review.
 - Support more languages, including Arabic meetings.
-
----
-
-## 16. Project Resources
-
-Additional project materials are available in the repository:
-
-- [📄 ActionSync Project Documentation](documentation/ActionSync_Documentation.pdf)
-- [📊 ActionSync Project Presentation](presentation/ActionSync_Presentation.pptx)
-- [🎨 ActionSync Infographic](infographic/Infographic.jpeg)
-- [💻 Source Code Archives](source-code/)
 
 ---
 
